@@ -7,9 +7,12 @@ import { renderHeader, bindHeaderEvents } from './components/header.js';
 import { renderCommandSearch, bindCommandSearch } from './components/commandSearch.js';
 import { renderFooter, bindFooterEvents } from './components/footer.js';
 import { renderHomePage, bindHomePageEvents } from './pages/home.js';
+import { renderServicesPage, bindServicesPageEvents } from './pages/services.js';
 
 function renderCurrentPage() {
   switch (state.route) {
+    case 'services':
+      return { html: renderServicesPage(), bind: bindServicesPageEvents };
     case 'home':
     default:
       return { html: renderHomePage(), bind: bindHomePageEvents };
