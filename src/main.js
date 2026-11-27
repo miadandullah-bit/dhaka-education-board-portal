@@ -9,6 +9,8 @@ import { renderFooter, bindFooterEvents } from './components/footer.js';
 import { renderHomePage, bindHomePageEvents } from './pages/home.js';
 import { renderServicesPage, bindServicesPageEvents } from './pages/services.js';
 import { renderApplyPage, bindApplyPageEvents } from './pages/apply.js';
+import { renderTrackerPage, bindTrackerPageEvents } from './pages/tracker.js';
+import { renderResultsPage, bindResultsPageEvents } from './pages/results.js';
 
 function renderCurrentPage() {
   switch (state.route) {
@@ -16,6 +18,10 @@ function renderCurrentPage() {
       return { html: renderServicesPage(), bind: bindServicesPageEvents };
     case 'apply':
       return { html: renderApplyPage(), bind: bindApplyPageEvents };
+    case 'tracker':
+      return { html: renderTrackerPage(), bind: bindTrackerPageEvents };
+    case 'results':
+      return { html: renderResultsPage(), bind: bindResultsPageEvents };
     case 'home':
     default:
       return { html: renderHomePage(), bind: bindHomePageEvents };
