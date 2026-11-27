@@ -8,11 +8,14 @@ import { renderCommandSearch, bindCommandSearch } from './components/commandSear
 import { renderFooter, bindFooterEvents } from './components/footer.js';
 import { renderHomePage, bindHomePageEvents } from './pages/home.js';
 import { renderServicesPage, bindServicesPageEvents } from './pages/services.js';
+import { renderApplyPage, bindApplyPageEvents } from './pages/apply.js';
 
 function renderCurrentPage() {
   switch (state.route) {
     case 'services':
       return { html: renderServicesPage(), bind: bindServicesPageEvents };
+    case 'apply':
+      return { html: renderApplyPage(), bind: bindApplyPageEvents };
     case 'home':
     default:
       return { html: renderHomePage(), bind: bindHomePageEvents };
