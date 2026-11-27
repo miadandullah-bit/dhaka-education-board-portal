@@ -1,0 +1,47 @@
+/**
+ * Application Bootstrap & Route Dispatcher
+ */
+import { state, subscribe, applyDocumentPreferences, syncFromHash } from './state.js';
+import { t } from './i18n/translations.js';
+import { renderHeader, bindHeaderEvents } from './components/header.js';
+import { renderCommandSearch, bindCommandSearch } from './components/commandSearch.js';
+import { renderFooter, bindFooterEvents } from './components/footer.js';
+import { renderHomePage, bindHomePageEvents } from './pages/home.js';
+
+function renderCurrentPage() {
+  switch (state.route) {
+    case 'home':
+    default:
+      return { html: renderHomePage(), bind: bindHomePageEvents };
+  }
+}
+
+function renderApp() {
+  const root = document.getElementById('app-root');
+  if (!root) return;
+
+  applyDocumentPreferences();
+  document.title = `${t('nav.' + state.route)} | ${t('siteTitle')}`;
+
+  const page = renderCurrentPage();
+
+  root.innerHTML = `
+    ${renderHeader()}
+    ${renderCommandSearch()}
+    <main id="main-content" class="main-content" tabindex="-1">
+      ${page.html}
+    </main>
+    ${renderFooter()}
+  `;
+
+  bindHeaderEvents(root);
+  bindCommandSearch(root);
+  bindFooterEvents(root);
+  if (typeof page.bind === 'function') {
+    page.bind(root.querySelector('#main-content'));
+  }
+}
+
+window.addEventListener('hashchange', syncFromHash);
+subscribe(renderApp);
+renderApp();
