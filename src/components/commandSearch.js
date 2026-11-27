@@ -207,16 +207,36 @@ export function bindCommandSearch(container) {
     renderPanel(raw);
   });
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !panel.hidden) {
-      closePanel();
+  ensureGlobalSearchListeners();
+}
+
+let globalListenersBound = false;
+
+function handleDocumentKeydown(e) {
+  const panel = document.getElementById('command-search-results');
+  const input = document.getElementById('command-search-input');
+  if (e.key === 'Escape' && panel && !panel.hidden) {
+    panel.hidden = true;
+    if (input) {
+      input.setAttribute('aria-expanded', 'false');
       input.focus();
     }
-  });
+  }
+}
 
-  document.addEventListener('click', (e) => {
-    if (!container.contains(e.target)) {
-      closePanel();
-    }
-  });
+function handleDocumentClick(e) {
+  const wrap = document.querySelector('.command-search-wrap');
+  const panel = document.getElementById('command-search-results');
+  const input = document.getElementById('command-search-input');
+  if (wrap && panel && !wrap.contains(e.target)) {
+    panel.hidden = true;
+    if (input) input.setAttribute('aria-expanded', 'false');
+  }
+}
+
+function ensureGlobalSearchListeners() {
+  if (globalListenersBound) return;
+  document.addEventListener('keydown', handleDocumentKeydown);
+  document.addEventListener('click', handleDocumentClick);
+  globalListenersBound = true;
 }

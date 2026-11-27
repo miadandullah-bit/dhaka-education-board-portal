@@ -6,11 +6,14 @@ import { t } from './i18n/translations.js';
 import { renderHeader, bindHeaderEvents } from './components/header.js';
 import { renderCommandSearch, bindCommandSearch } from './components/commandSearch.js';
 import { renderFooter, bindFooterEvents } from './components/footer.js';
+import { closeModal } from './components/modal.js';
 import { renderHomePage, bindHomePageEvents } from './pages/home.js';
 import { renderServicesPage, bindServicesPageEvents } from './pages/services.js';
 import { renderApplyPage, bindApplyPageEvents } from './pages/apply.js';
 import { renderTrackerPage, bindTrackerPageEvents } from './pages/tracker.js';
 import { renderResultsPage, bindResultsPageEvents } from './pages/results.js';
+import { renderNoticesPage, bindNoticesPageEvents } from './pages/notices.js';
+import { renderCharterPage, bindCharterPageEvents } from './pages/charter.js';
 
 function renderCurrentPage() {
   switch (state.route) {
@@ -22,6 +25,10 @@ function renderCurrentPage() {
       return { html: renderTrackerPage(), bind: bindTrackerPageEvents };
     case 'results':
       return { html: renderResultsPage(), bind: bindResultsPageEvents };
+    case 'notices':
+      return { html: renderNoticesPage(), bind: bindNoticesPageEvents };
+    case 'charter':
+      return { html: renderCharterPage(), bind: bindCharterPageEvents };
     case 'home':
     default:
       return { html: renderHomePage(), bind: bindHomePageEvents };
@@ -32,6 +39,7 @@ function renderApp() {
   const root = document.getElementById('app-root');
   if (!root) return;
 
+  closeModal();
   applyDocumentPreferences();
   document.title = `${t('nav.' + state.route)} | ${t('siteTitle')}`;
 

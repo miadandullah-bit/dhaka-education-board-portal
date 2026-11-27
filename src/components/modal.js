@@ -61,6 +61,7 @@ export function openModal({ title, bodyHtml, onMount }) {
   backdrop.addEventListener('click', (e) => {
     if (e.target === backdrop) closeModal();
   });
+  document.removeEventListener('keydown', handleKeyDown);
   document.addEventListener('keydown', handleKeyDown);
 
   if (typeof onMount === 'function') {

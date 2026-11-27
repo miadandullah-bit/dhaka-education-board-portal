@@ -152,8 +152,8 @@
 }
 
 .btn-sm {
-  min-height: 36px;
-  padding: 6px 12px;
+  min-height: var(--tap-min);
+  padding: 8px 14px;
   font-size: var(--text-xs);
 }
 
@@ -480,8 +480,8 @@
 }
 
 .notice-row-main {
-  flex: 1;
-  min-width: 240px;
+  flex: 1 1 220px;
+  min-width: 0;
 }
 
 .notice-meta {
