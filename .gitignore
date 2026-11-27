@@ -1,0 +1,22 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+
+# Node / Build artifacts (if added later)
+node_modules/
+dist/
+.env
+.env.local
+
+# Logs
+*.log

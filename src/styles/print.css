@@ -1,0 +1,44 @@
+/*
+ * Print Stylesheet: Marksheets, Application Summaries & Citizen Charter
+ */
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  .utility-bar,
+  .site-header,
+  .site-nav,
+  .command-search-wrap,
+  .site-footer,
+  .no-print,
+  .breadcrumb-bar {
+    display: none !important;
+  }
+
+  .main-content {
+    padding: 0 !important;
+  }
+
+  .printable-sheet {
+    border: 1.5pt solid #000000 !important;
+    box-shadow: none !important;
+    padding: 16pt !important;
+    margin: 0 !important;
+    page-break-inside: avoid;
+  }
+
+  .print-only-header {
+    display: block !important;
+    border-bottom: 1pt solid #000000;
+    padding-bottom: 8pt;
+    margin-bottom: 12pt;
+    text-align: center;
+  }
+}
+
+.print-only-header {
+  display: none;
+}
